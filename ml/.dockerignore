@@ -1,0 +1,13 @@
+.venv
+.git
+**/__pycache__
+.pytest_cache
+.coverage
+mlruns
+mlartifacts
+*.db
+*.db-*
+.secrets
+.env
+artifacts/*
+!artifacts/model.onnx
