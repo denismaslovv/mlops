@@ -71,3 +71,4 @@ uv run dvc checkout  # Восстановление из локального к
 | 6 | DVC experiments and profiling | [ДЗ 6](ml/hw06.md) |
 | 7 | Model Registry and ONNX | [ДЗ 7](ml/hw07.md) |
 | 8 | Docker training and inference | [ДЗ 8](ml/hw08.md) |
+| 9 | Docker Compose | [ДЗ 9](ml/hw09.md) |
