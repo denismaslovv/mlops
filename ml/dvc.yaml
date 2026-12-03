@@ -1,0 +1,35 @@
+stages:
+  train:
+    cmd: uv run python experiment.py
+    deps:
+      - pipeline.py
+      - track.py
+      - experiment.py
+      - pyproject.toml
+    params:
+      - lr
+      - epochs
+      - width
+      - seed
+      - batch_size
+    metrics:
+      - artifacts/metrics.json
+    outs:
+      - artifacts/run_id.txt
+  profile:
+    cmd: uv run python profile_train.py
+    deps:
+      - pipeline.py
+      - profile_train.py
+      - pyproject.toml
+    params:
+      - lr
+      - epochs
+      - width
+      - seed
+      - batch_size
+    metrics:
+      - artifacts/profile.json
+    outs:
+      - artifacts/profile.txt
+      - artifacts/trace.json
