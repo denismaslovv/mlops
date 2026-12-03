@@ -73,3 +73,4 @@ uv run dvc checkout  # Восстановление из локального к
 | 8 | Docker training and inference | [ДЗ 8](ml/hw08.md) |
 | 9 | Docker Compose | [ДЗ 9](ml/hw09.md) |
 | 10 | Kubernetes deployment and service | [ДЗ 10](ml/hw10.md) |
+| 11 | Kubernetes configuration and storage | [ДЗ 11](ml/hw11.md) |
