@@ -17,6 +17,7 @@
 | 7 | [Model Registry и ONNX](ml/hw07.md) | ✅ Выполнено |
 | 8 | [Docker](ml/hw08.md) | ✅ Выполнено |
 | 9 | [Docker Compose](ml/hw09.md) | ✅ Выполнено |
+| 10 | [Kubernetes: Deployment и Service](ml/hw10.md) | ✅ Выполнено |
 
 ## Установка
 
@@ -79,3 +80,7 @@ uv run dvc metrics show
 ## ДЗ 9 — Docker Compose
 
 Сервис запускается после завершения обучения и получает модель из общего Volume. Проверены `/health`, `/predict`, статус `healthy` и запуск reloader в режиме разработки.
+
+## ДЗ 10 — Kubernetes
+
+Развёрнуты Deployment с тремя репликами и ClusterIP Service. При обновлении v1 → v2 выполнено 150 HTTP-запросов без ошибок. Проверены откат на v1 и масштабирование до четырёх реплик.
