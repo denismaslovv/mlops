@@ -1,0 +1,5 @@
+lr: 0.02
+epochs: 40
+width: 16
+seed: 42
+batch_size: 32
