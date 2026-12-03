@@ -67,3 +67,4 @@ uv run dvc checkout  # Восстановление из локального к
 | № | Тема | Отчёт |
 |---|---|---|
 | 4 | ML pipeline and tests | [ДЗ 4](ml/hw04.md) |
+| 5 | MLflow experiment tracking | [ДЗ 5](ml/hw05.md) |
