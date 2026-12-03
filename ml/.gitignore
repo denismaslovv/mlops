@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+artifacts/
+mlruns/
+mlartifacts/
+*.db
+*.db-*
+.env
+.secrets/
+
+rollout.log
