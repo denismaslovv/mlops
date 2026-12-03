@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chem-serve
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chem-serve
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: chem-serve
+    spec:
+      automountServiceAccountToken: false
+      initContainers:
+        - name: seed-model
+          image: chem-serve:v2
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "if [ ! -s /volume/model.onnx ]; then f=$(mktemp /volume/model.XXXXXX); cp /models/model.onnx \"$f\" && mv \"$f\" /volume/model.onnx; fi"]
+          volumeMounts:
+            - {name: model, mountPath: /volume}
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+      containers:
+        - name: serve
+          image: chem-serve:base
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: serve-config
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - {name: model, mountPath: /models, readOnly: true}
+            - {name: key, mountPath: /run/secrets, readOnly: true}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+      volumes:
+        - name: model
+          persistentVolumeClaim:
+            claimName: chem-model
+        - name: key
+          secret:
+            secretName: serve-secret

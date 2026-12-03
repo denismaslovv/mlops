@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: chem-mlops
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - pvc.yaml
+  - quota.yaml
+  - deployment.yaml
+  - service.yaml
