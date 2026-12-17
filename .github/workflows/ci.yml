@@ -1,0 +1,52 @@
+name: ML CI
+
+on:
+  push:
+    branches: [master, dev, "feature/hw*"]
+  pull_request:
+    branches: [master, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ml-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.0"
+          enable-cache: true
+          cache-dependency-glob: ml/uv.lock
+      - run: uv sync --locked --python 3.12 --group dev
+      - run: uv run --locked pytest --cov-report=xml:coverage.xml --junitxml=junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ml-test-results
+          path: |
+            ml/coverage.xml
+            ml/junit.xml
+          if-no-files-found: warn
+  docker:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker build -f docker/Dockerfile.serve -t chem-serve:ci .
+      - run: docker run --rm chem-serve:ci python -c "import importlib.util; assert importlib.util.find_spec('torch') is None; import serve"
