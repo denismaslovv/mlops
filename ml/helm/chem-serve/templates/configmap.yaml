@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "chem.name" . }}-config
+data:
+  MODEL_PATH: /models/model.onnx
+  API_KEY_FILE: /run/secrets/api-key
+  MODEL_VERSION: {{ .Values.modelVersion | quote }}
+  MAX_BATCH: {{ .Values.maxBatch | quote }}

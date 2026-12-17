@@ -21,6 +21,7 @@
 | 11 | [Kubernetes: конфигурация и хранилище](ml/hw11.md) | ✅ Выполнено |
 | 12 | [Kubernetes: проверка конфигурации](ml/hw12.md) | Реализовано, проверка не запущена |
 | 13 | [CI/CD](ml/hw13.md) | Реализовано, проверка не запущена |
+| 14 | [Helm](ml/hw14.md) | Реализовано, проверка не запущена |
 
 ## Установка
 
@@ -32,7 +33,7 @@ cd mlops
 uv sync
 ```
 
-ДЗ 4–13 используют отдельный проект в `ml/`:
+ДЗ 4–14 используют отдельный проект в `ml/`:
 
 ```bash
 cd ml
@@ -99,3 +100,7 @@ uv run dvc metrics show
 ## ДЗ 13 — CI/CD
 
 GitHub Actions: тесты с coverage, проверка Compose и сборка образа инференса.
+
+## ДЗ 14 — Helm
+
+Helm-чарт inference-сервиса с values, PVC, ConfigMap и внешним Secret; install, upgrade и rollback.

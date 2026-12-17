@@ -50,3 +50,21 @@ jobs:
       - run: docker compose config --quiet
       - run: docker build -f docker/Dockerfile.serve -t chem-serve:ci .
       - run: docker run --rm chem-serve:ci python -c "import importlib.util; assert importlib.util.find_spec('torch') is None; import serve"
+  helm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: 'v3.17.3'
+      - run: helm lint helm/chem-serve
+      - run: helm lint helm/chem-serve -f helm/chem-serve/test-values.yaml
+      - run: helm template chem-demo helm/chem-serve -f helm/chem-serve/test-values.yaml > rendered.yaml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helm-manifests
+          path: ml/rendered.yaml
