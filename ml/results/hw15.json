@@ -1,0 +1,19 @@
+{
+  "dag_id": "chem_etl",
+  "state": "success",
+  "tasks": {
+    "wait_for_csv": "success",
+    "extract": "success",
+    "transform": "success",
+    "load": "success"
+  },
+  "summary": {
+    "input_rows": 6,
+    "clean_rows": 4,
+    "invalid_rows": 1,
+    "duplicates": 1,
+    "total_amount_mol": 2.75
+  },
+  "source_commit": "917101cbe9ab1b9a18e3a3630da66f0a6ca03a99",
+  "checked_at_utc": "2026-12-17T12:08:44.897793+00:00"
+}

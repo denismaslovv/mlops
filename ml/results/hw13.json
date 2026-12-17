@@ -1,0 +1,15 @@
+{
+  "pytest": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage_percent": 98.63,
+  "compose_config": "passed",
+  "serving_image_build": "passed",
+  "serving_without_torch": true,
+  "github_actions": "not run locally",
+  "source_commit": "917101cbe9ab1b9a18e3a3630da66f0a6ca03a99",
+  "checked_at_utc": "2026-12-17T12:03:40.782314+00:00"
+}

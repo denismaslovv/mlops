@@ -1,0 +1,17 @@
+services:
+  airflow:
+    image: apache/airflow:2.11.0
+    command: standalone
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW_CONN_FS_DEFAULT: '{"conn_type":"fs","extra":{"path":"/opt/airflow/input"}}'
+    ports:
+      - "127.0.0.1:8085:8080"
+    volumes:
+      - airflow-home:/opt/airflow
+      - ./dags:/opt/airflow/dags:ro
+      - ./input:/opt/airflow/input:ro
+volumes:
+  airflow-home:
