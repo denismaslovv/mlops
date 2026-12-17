@@ -19,10 +19,10 @@
 | 9 | [Docker Compose](ml/hw09.md) | ✅ Выполнено |
 | 10 | [Kubernetes: Deployment и Service](ml/hw10.md) | ✅ Выполнено |
 | 11 | [Kubernetes: конфигурация и хранилище](ml/hw11.md) | ✅ Выполнено |
-| 12 | [Kubernetes: проверка конфигурации](ml/hw12.md) | Реализовано, проверка не запущена |
-| 13 | [CI/CD](ml/hw13.md) | Реализовано, проверка не запущена |
-| 14 | [Helm](ml/hw14.md) | Реализовано, проверка не запущена |
-| 15 | [Apache Airflow](ml/hw15.md) | Реализовано, проверка не запущена |
+| 12 | [Kubernetes: проверка конфигурации](ml/hw12.md) | ✅ Выполнено |
+| 13 | [CI/CD](ml/hw13.md) | ✅ Настроено; CI после push |
+| 14 | [Helm](ml/hw14.md) | ✅ Выполнено |
+| 15 | [Apache Airflow](ml/hw15.md) | ✅ Выполнено |
 
 ## Установка
 
@@ -96,16 +96,16 @@ uv run dvc metrics show
 
 ## ДЗ 12 — Kubernetes: проверка конфигурации
 
-Автоматическая проверка ConfigMap, Secret, PVC и квот из ДЗ 11 в отдельном namespace.
+Автоматическая проверка ConfigMap, Secret, PVC и квот из ДЗ 11 в отдельном namespace. Повторная проверка: HTTP 401/200, лимит батча — 422, PVC Bound, SHA-256 модели сохранился; квота ограничила реплики до 4.
 
 ## ДЗ 13 — CI/CD
 
-GitHub Actions: тесты с coverage, проверка Compose и сборка образа инференса.
+GitHub Actions: тесты с coverage, проверка Compose и сборка образа инференса. Локально: 12 тестов, покрытие 98.63%, сборка serving-образа прошла. GitHub Actions — после push.
 
 ## ДЗ 14 — Helm
 
-Helm-чарт inference-сервиса с values, PVC, ConfigMap и внешним Secret; install, upgrade и rollback.
+Helm-чарт inference-сервиса с values, PVC, ConfigMap и внешним Secret; install, upgrade и rollback. Helm lint, install, upgrade и rollback прошли; реплики 2 → 1 → 2, версия helm-v2 → helm-test → helm-v2.
 
 ## ДЗ 15 — Apache Airflow
 
-ETL через TaskFlow API: FileSensor, очистка CSV, расчёт количества вещества и запись результатов.
+ETL через TaskFlow API: FileSensor, очистка CSV, расчёт количества вещества и запись результатов. DAG chem_etl: success, четыре задачи success. Из 6 строк осталось 4; суммарное количество вещества 2.75 моль.

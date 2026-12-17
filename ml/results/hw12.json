@@ -1,0 +1,42 @@
+{
+  "initial": {
+    "health": 200,
+    "version": "pvc",
+    "without_key": 401,
+    "with_key": 200,
+    "two_rows": 200,
+    "predictions": [
+      -0.0066231414675712585
+    ],
+    "model_sha256": "bc474a6df9bac69c4ed342c16e519b8a91046972b441f76d81bf8c03e2ddd8e9"
+  },
+  "config_changed": {
+    "health": 200,
+    "version": "hw12",
+    "without_key": 401,
+    "with_key": 200,
+    "two_rows": 422,
+    "predictions": [
+      -0.0066231414675712585
+    ],
+    "model_sha256": "bc474a6df9bac69c4ed342c16e519b8a91046972b441f76d81bf8c03e2ddd8e9"
+  },
+  "after_pod_recreation": {
+    "health": 200,
+    "version": "hw12",
+    "without_key": 401,
+    "with_key": 200,
+    "two_rows": 422,
+    "predictions": [
+      -0.0066231414675712585
+    ],
+    "model_sha256": "bc474a6df9bac69c4ed342c16e519b8a91046972b441f76d81bf8c03e2ddd8e9"
+  },
+  "pvc_phase": "Bound",
+  "same_pv": true,
+  "available_replicas": 4,
+  "requested_replicas": 5,
+  "quota_rejection": "Error creating: pods \"chem-serve-79d7bbbf87-pppds\" is forbidden: exceeded quota: chem-quota, requested: limits.cpu=500m,limits.memory=256Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1Gi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1Gi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+  "source_commit": "917101cbe9ab1b9a18e3a3630da66f0a6ca03a99",
+  "checked_at_utc": "2026-12-17T12:03:25.660462+00:00"
+}
