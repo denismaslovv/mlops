@@ -22,6 +22,7 @@
 | 12 | [Kubernetes: проверка конфигурации](ml/hw12.md) | Реализовано, проверка не запущена |
 | 13 | [CI/CD](ml/hw13.md) | Реализовано, проверка не запущена |
 | 14 | [Helm](ml/hw14.md) | Реализовано, проверка не запущена |
+| 15 | [Apache Airflow](ml/hw15.md) | Реализовано, проверка не запущена |
 
 ## Установка
 
@@ -33,7 +34,7 @@ cd mlops
 uv sync
 ```
 
-ДЗ 4–14 используют отдельный проект в `ml/`:
+ДЗ 4–15 используют отдельный проект в `ml/`:
 
 ```bash
 cd ml
@@ -104,3 +105,7 @@ GitHub Actions: тесты с coverage, проверка Compose и сборка
 ## ДЗ 14 — Helm
 
 Helm-чарт inference-сервиса с values, PVC, ConfigMap и внешним Secret; install, upgrade и rollback.
+
+## ДЗ 15 — Apache Airflow
+
+ETL через TaskFlow API: FileSensor, очистка CSV, расчёт количества вещества и запись результатов.
